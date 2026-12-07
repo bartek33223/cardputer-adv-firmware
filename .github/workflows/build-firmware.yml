@@ -26,10 +26,18 @@ jobs:
       - name: Build firmware
         run: pio run -e cardputer-adv
 
+      - name: Merge complete flash image
+        run: |
+          python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32s3 merge_bin --flash_mode dio --flash_freq 80m --flash_size 8MB --output .pio/build/cardputer-adv/cardputer-adv-full.bin 0x0000 .pio/build/cardputer-adv/bootloader.bin 0x8000 .pio/build/cardputer-adv/partitions.bin 0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin 0x10000 .pio/build/cardputer-adv/firmware.bin
+
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: cardputer-adv-firmware
-          path: .pio/build/cardputer-adv/firmware.bin
+          path: |
+            .pio/build/cardputer-adv/cardputer-adv-full.bin
+            .pio/build/cardputer-adv/firmware.bin
+            .pio/build/cardputer-adv/bootloader.bin
+            .pio/build/cardputer-adv/partitions.bin
           if-no-files-found: error
           retention-days: 14
