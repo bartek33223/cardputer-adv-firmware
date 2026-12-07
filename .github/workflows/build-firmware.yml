@@ -20,6 +20,9 @@ jobs:
       - name: Install PlatformIO
         run: python -m pip install --upgrade platformio
 
+      - name: Create default secrets header
+        run: cp src/secrets.h.example src/secrets.h
+
       - name: Build firmware
         run: pio run -e cardputer-adv
 
