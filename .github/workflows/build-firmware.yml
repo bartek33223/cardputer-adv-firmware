@@ -3,7 +3,7 @@ name: Build Cardputer ADV firmware
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/smart-home-dashboard]
 
 jobs:
   build:
