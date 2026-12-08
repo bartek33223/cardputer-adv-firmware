@@ -1268,7 +1268,7 @@ void loop() {
 
   // 顶栏时间/走秒每秒刷新（Battery 页也借用这个 1 秒心跳刷新电压/电流读数）
   if (screen == SCREEN_MENU || screen == SCREEN_CLOCK || screen == SCREEN_BATTERY ||
-      screen == SCREEN_HOTSPOT || screen == SCREEN_MOON || screen == SCREEN_ADSB) {
+      screen == SCREEN_HOTSPOT || screen == SCREEN_MOON || screen == SCREEN_ADSB || screen == SCREEN_SMARTHOME) {
     int h, m, s; nowHM(h, m, s);
     if (s != lastSecond) { lastSecond = s; dirty = true; }
   }
