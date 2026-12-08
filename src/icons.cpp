@@ -625,6 +625,7 @@ void drawAppIcon(int cx, int cy, int r, uint16_t col, AppId id) {
   else if (id == APP_FX)      icoExchange(cx, cy, r, col);
   else if (id == APP_OKX)     icoOkx(cx, cy, r, col);
   else if (id == APP_ROUTER)  icoRouter(cx, cy, r, col);
+  else if (id == APP_SMARTHOME) icoWifi(cx, cy, r, col);
   else if (id == APP_GITHUB)  icoGithub(cx, cy, r, col);
   else if (id == APP_PLAYER)  icoNote(cx, cy, r, col);
   else if (id == APP_BADAPPLE) icoApple(cx, cy, r, col);
