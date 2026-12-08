@@ -82,6 +82,7 @@ SET_LOOP_TASK_STACK_SIZE(12 * 1024);
 #include "ridapp.h"
 #include "sats.h"
 #include "router.h"
+#include "smart_home.h"
 #include "github.h"
 #include "ssh_app.h"
 #include "hash_oven.h"
@@ -294,6 +295,7 @@ void render() {
     case SCREEN_OKX:         drawOkx(); break;
     case SCREEN_SATS:        drawSats(); break;
     case SCREEN_ROUTER:      drawRouter(); break;
+    case SCREEN_SMARTHOME:   drawSmartHome(); break;
     case SCREEN_GITHUB:      drawGithub(); break;
     case SCREEN_SSH:         drawSsh(); break;
     case SCREEN_PCMODE:      break;
@@ -478,6 +480,7 @@ static void handleKeyAction(char k) {
           case APP_OKX:      screen = SCREEN_OKX; okxEnter(); break;
           case APP_SATS:     screen = SCREEN_SATS; satsEnter(); break;
           case APP_ROUTER:   screen = SCREEN_ROUTER; routerEnter(); break;
+          case APP_SMARTHOME: screen = SCREEN_SMARTHOME; smartHomeEnter(); break;
           case APP_GITHUB:   screen = SCREEN_GITHUB; githubEnter(); break;
           case APP_SSH:      screen = SCREEN_SSH; sshEnter(); break;
           case APP_READER:   readerEnter(); break;
@@ -998,6 +1001,10 @@ static void handleKeyAction(char k) {
           formatStep = 0; screen = SCREEN_SETTINGS; dirty = true;
         }
       }
+      return;
+
+    case SCREEN_SMARTHOME:
+      smartHomeKey(k);
       return;
 
     case SCREEN_SSH:
