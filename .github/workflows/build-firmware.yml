@@ -3,11 +3,13 @@ name: Build Cardputer ADV firmware
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'feature/smarthome-ota']
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,6 +31,16 @@ jobs:
       - name: Merge complete flash image
         run: |
           python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32s3 merge_bin --flash_mode dio --flash_freq 80m --flash_size 8MB --output .pio/build/cardputer-adv/cardputer-adv-full.bin 0x0000 .pio/build/cardputer-adv/bootloader.bin 0x8000 .pio/build/cardputer-adv/partitions.bin 0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin 0x10000 .pio/build/cardputer-adv/firmware.bin
+
+      - name: Upload OTA release asset
+        if: github.ref == 'refs/heads/feature/smarthome-ota'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ota-${{ github.sha }}
+          name: Cardputer ADV OTA ${{ github.sha }}
+          prerelease: true
+          files: .pio/build/cardputer-adv/firmware.bin
+          overwrite_files: true
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
